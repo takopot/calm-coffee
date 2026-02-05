@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calm Coffee</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;background:#f9f5f0;color:#333;}
+header{background:#8b4513;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.logo{color:#fff;font-weight:bold;font-size:1.5rem;}
+nav ul{list-style:none;display:flex;gap:2rem;}
+nav a{color:#fff;text-decoration:none;cursor:pointer;transition:color 0.3s;}
+nav a:hover{color:#d2691e;}
+section{display:none;padding:2rem;}
+section.active{display:block;}
+.hero{height:80vh;background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1920&h=1080&fit=crop') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);}
+.hero-content{position:relative;z-index:1;}
+.hero-content h1{font-size:3rem;margin-bottom:1rem;text-shadow:2px 2px 4px rgba(0,0,0,0.5);}
+.hero-content p{font-size:1.2rem;margin-bottom:2rem;}
+.cta-btn{background:#d2691e;color:#fff;padding:1rem 2rem;border:none;border-radius:5px;font-size:1.2rem;cursor:pointer;transition:background 0.3s;}
+.cta-btn:hover{background:#a0522d;}
+.container{max-width:1200px;margin:0 auto;}
+h2{text-align:center;margin-bottom:2rem;}
+.story{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:center;margin-top:2rem;}
+.story img{max-width:400px;border-radius:10px;}
+.story .text{max-width:600px;}
+.menu-section{display:flex;flex-wrap:wrap;gap:2rem;}
+.menu-items{flex:2;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+.card{background:#fff;border-radius:10px;padding:1rem;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.card:hover{transform:translateY(-5px);}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:10px;}
+.quantity{display:flex;justify-content:center;align-items:center;gap:0.5rem;margin:1rem 0;}
+.quantity button{background:#8b4513;color:#fff;border:none;padding:0.5rem;border-radius:5px;cursor:pointer;}
+.quantity input{width:50px;text-align:center;border:1px solid #ccc;border-radius:5px;}
+.add-btn{background:#8b4513;color:#fff;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;margin-top:0.5rem;transition:background 0.3s;}
+.add-btn:hover{background:#d2691e;}
+.cart-container{flex:1;min-width:250px;background:#f4e4bc;padding:1rem;border-radius:10px;}
+#order-list{list-style:none;margin-bottom:1rem;}
+#clear-cart{background:#d2691e;color:#fff;border:none;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;}
+.contact{text-align:center;}
+@media(max-width:768px){.menu-section{flex-direction:column;}.story{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Calm Coffee</div>
+<nav>
+<ul>
+<li><a onclick="showSection('home')">Home</a></li>
+<li><a onclick="showSection('story')">Our Story</a></li>
+<li><a onclick="showSection('menu')">Menu</a></li>
+<li><a onclick="showSection('contact')">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<div class="hero-content">
+<h1>Find Your Calm in Every Cup</h1>
+<p>Artisanal coffee brewed with care.</p>
+<button class="cta-btn" onclick="showSection('menu')">Order Now</button>
+</div>
+</div>
+</section>
+
+<!-- OUR STORY -->
+<section id="story">
+<div class="container">
+<h2>Our Story</h2>
+<div class="story">
+<div class="text">
+<p>Calm Coffee was founded to bring serenity in every cup. We source beans from sustainable farms and roast them fresh daily for a smooth, calming experience.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500&h=400&fit=crop" alt="Calm Coffee Interior">
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+<div class="container">
+<h2>Our Menu</h2>
+<div class="menu-section">
+  <!-- Menu Items -->
+  <div class="menu-items menu-grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=300&h=200&fit=crop" alt="Espresso">
+      <h3>Espresso</h3>
+      <div class="quantity">
+        <button class="qty-btn" data-action="decrease">-</button>
+        <input type="number" class="qty-input" value="1" min="1">
+        <button class="qty-btn" data-action="increase">+</button>
+      </div>
+      <button class="add-btn" data-item="Espresso" data-price="3.50">Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=300&h=200&fit=crop" alt="Latte">
+      <h3>Latte</h3>
+      <div class="quantity">
+        <button class="qty-btn" data-action="decrease">-</button>
+        <input type="number" class="qty-input" value="1" min="1">
+        <button class="qty-btn" data-action="increase">+</button>
+      </div>
+      <button class="add-btn" data-item="Latte" data-price="4.00">Add to Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=300&h=200&fit=crop" alt="Cappuccino">
+      <h3>Cappuccino</h3>
+      <div class="quantity">
+        <button class="qty-btn" data-action="decrease">-</button>
+        <input type="number" class="qty-input" value="1" min="1">
+        <button class="qty-btn" data-action="increase">+</button>
+      </div>
+      <button class="add-btn" data-item="Cappuccino" data-price="4.50">Add to Cart</button>
+    </div>
+  </div>
+  
+  <!-- Order Summary Inside Menu -->
+  <div class="cart-container" id="cart-summary">
+    <h3>Your Orders</h3>
+    <ul id="order-list"></ul>
+    <p>Total: $<span id="total">0.00</span></p>
+    <button id="clear-cart">Clear Cart</button>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container contact">
+<h2>Contact Us</h2>
+<p>123 Serenity St, Coffee Town, USA</p>
+<p>Mon-Fri 7am-7pm | Sat-Sun 8am-8pm</p>
+<p>Phone: (555) 123-4567 | Email: info@calmcoffee.com</p>
+</div>
+</section>
+
+<script>
+// Section navigation
+function showSection(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Quantity buttons
+document.querySelectorAll('.qty-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const input=btn.parentElement.querySelector('.qty-input');
+    let value=parseInt(input.value);
+    btn.dataset.action==='increase'?value++:value>1?value--:value;
+    input.value=value;
+  });
+});
+
+// Cart functionality
+let cart={}, total=0;
+const cartSummary=document.getElementById('cart-summary');
+
+document.querySelectorAll('.add-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.dataset.item;
+    const price=parseFloat(btn.dataset.price);
+    const qty=parseInt(btn.parentElement.querySelector('.qty-input').value);
+    if(cartSummary.style.display==='none') cartSummary.style.display='block';
+    if(cart[item]) cart[item].qty+=qty;
+    else cart[item]={price,qty};
+    total+=price*qty;
+    updateCart();
+  });
+});
+
+document.getElementById('clear-cart').addEventListener('click',()=>{
+  cart={}; total=0; updateCart();
+  cartSummary.style.display='none';
+});
+
+function updateCart(){
+  const orderList=document.getElementById('order-list');
+  orderList.innerHTML='';
+  for(const item in cart){
+    const li=document.createElement('li');
+    li.textContent=`${item} x${cart[item].qty} - $${(cart[item].price*cart[item].qty).toFixed(2)}`;
+    orderList.appendChild(li);
+  }
+  document.getElementById('total').textContent=total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
